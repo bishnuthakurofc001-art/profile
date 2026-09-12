@@ -1,13 +1,739 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bishnu Kumar Thakur Portfolio</title>
+  <meta name="description" content="Professional portfolio website for Bishnu Kumar Thakur, a BCA student and aspiring software developer." />
+  <meta property="og:title" content="Bishnu Kumar Thakur Portfolio" />
+  <meta property="og:description" content="Professional portfolio website for Bishnu Kumar Thakur, a BCA student and aspiring software developer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bishnuthakurofc001-art.github.io/profile/" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN for instant rendering on GitHub Pages without build tools -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#0A0A0A',
+            surface: 'rgba(255, 255, 255, 0.03)',
+            accent: '#3B82F6',
+            'accent-hover': '#2563EB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
 
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #E5E5E5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.15);
+    }
+    .section-title {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #3B82F6;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94A3B8;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .skill-tag:hover {
+      color: #FFFFFF;
+      border-color: rgba(59, 130, 246, 0.5);
+      background: rgba(59, 130, 246, 0.1);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+  </style>
+</head>
+<body class="selection:bg-blue-600 selection:text-white">
+
+  <!-- Fixed Ambient Glow Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-600/10 blur-[140px] rounded-full"></div>
+    <div class="absolute top-1/3 -left-40 w-[500px] h-[500px] bg-indigo-600/5 blur-[160px] rounded-full"></div>
+    <div class="absolute bottom-20 -right-40 w-[600px] h-[500px] bg-blue-500/5 blur-[160px] rounded-full"></div>
+  </div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-[#0A0A0A]/85 backdrop-blur-md border-b border-white/5 transition-all">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="text-xl font-bold tracking-tight text-white flex items-center gap-2 group">
+          <span class="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-500 font-mono text-sm font-bold group-hover:border-blue-500 transition-colors">BT</span>
+          <span>Bishnu<span class="text-blue-500">.</span></span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-xs font-mono font-semibold tracking-wider uppercase text-slate-400">
+          <a href="#about" class="hover:text-white transition-colors">01. About</a>
+          <a href="#education" class="hover:text-white transition-colors">02. Education</a>
+          <a href="#skills" class="hover:text-white transition-colors">03. Skills</a>
+          <a href="#projects" class="hover:text-white transition-colors">04. Projects</a>
+          <a href="#contact" class="hover:text-white transition-colors">05. Connect</a>
+        </nav>
+
+        <!-- Header CTA & Status -->
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-[11px] font-mono text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Internship Ready</span>
+          </div>
+          <a href="#contact" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono uppercase tracking-wider font-bold px-4 py-2.5 rounded-lg transition-colors shadow-lg shadow-blue-600/20">
+            Get in Touch
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white focus:outline-none p-2" aria-label="Toggle Navigation">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-[#0D0D0D] border-b border-white/10 px-6 py-6 space-y-4">
+        <a href="#about" class="block text-sm font-mono text-slate-300 hover:text-blue-500 py-1 mobile-link">01. About</a>
+        <a href="#education" class="block text-sm font-mono text-slate-300 hover:text-blue-500 py-1 mobile-link">02. Education</a>
+        <a href="#skills" class="block text-sm font-mono text-slate-300 hover:text-blue-500 py-1 mobile-link">03. Skills</a>
+        <a href="#projects" class="block text-sm font-mono text-slate-300 hover:text-blue-500 py-1 mobile-link">04. Projects</a>
+        <a href="#contact" class="block text-sm font-mono text-slate-300 hover:text-blue-500 py-1 mobile-link">05. Connect</a>
+        <div class="pt-4 border-t border-white/5 flex flex-col gap-3">
+          <a href="#contact" class="w-full text-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono uppercase tracking-wider font-bold py-3 rounded-lg mobile-link">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+      <!-- Hero Section -->
+      <section id="hero" class="py-20 md:py-32 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-blue-600/10 border border-blue-500/20 text-blue-400 font-mono text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping"></span>
+              <span>BCA Student &amp; Aspiring Software Developer</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+              Hi, I'm <br class="hidden sm:inline" />
+              <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-white bg-clip-text text-transparent">Bishnu Kumar Thakur</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-400 font-normal leading-relaxed max-w-2xl">
+              Everest College, Kathmandu • Dedicated to writing clean, maintainable code and solving real-world challenges through technology.
+            </p>
+
+            <p class="text-base text-slate-500 italic leading-relaxed border-l-2 border-blue-500/40 pl-4 max-w-xl">
+              "I build simple, efficient, and user-friendly applications."
+            </p>
+
+            <div class="pt-4 flex flex-wrap items-center gap-4">
+              <a href="#projects" class="bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs uppercase tracking-wider font-bold px-6 py-4 rounded-xl transition-all shadow-lg shadow-blue-600/25 flex items-center gap-2">
+                <span>View Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+              </a>
+              <a href="#contact" class="glass-card hover:bg-white/5 border border-white/10 text-white font-mono text-xs uppercase tracking-wider font-bold px-6 py-4 rounded-xl transition-all flex items-center gap-2">
+                <span>Contact Me</span>
+              </a>
+              <a href="https://github.com/bishnuthakurofc001-art" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl glass-card hover:border-blue-500/50 text-slate-400 hover:text-white transition-colors" title="GitHub Profile">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Graphic Card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md">
+              <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+              <div class="relative glass-card p-8 border border-white/10 rounded-3xl space-y-6">
+                <!-- Terminal Header Bar -->
+                <div class="flex items-center justify-between pb-4 border-b border-white/5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-500 font-medium">bishnu.config.ts</span>
+                </div>
+
+                <!-- Avatar Monogram -->
+                <div class="flex items-center gap-5">
+                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white text-2xl font-bold font-mono shadow-xl shadow-blue-500/20 border border-white/20">
+                    BT
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-white tracking-tight">Bishnu Kumar Thakur</h3>
+                    <p class="text-xs font-mono text-blue-400">@bishnuthakurofc001-art</p>
+                    <p class="text-xs text-slate-400 mt-1">Kathmandu, Nepal</p>
+                  </div>
+                </div>
+
+                <!-- Mini Code Block -->
+                <div class="p-4 rounded-xl bg-black/40 border border-white/5 font-mono text-xs space-y-1.5 text-slate-300">
+                  <p><span class="text-blue-400">const</span> developer = {</p>
+                  <p class="pl-4">role: <span class="text-emerald-400">'Software Developer'</span>,</p>
+                  <p class="pl-4">college: <span class="text-emerald-400">'Everest College'</span>,</p>
+                  <p class="pl-4">degree: <span class="text-emerald-400">'BCA'</span>,</p>
+                  <p class="pl-4">status: <span class="text-yellow-400">'Open to Opportunities'</span></p>
+                  <p>};</p>
+                </div>
+
+                <!-- Stats Footer -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                  <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+                    <p class="text-lg font-bold text-white font-mono">BCA</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Undergraduate</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
+                    <p class="text-lg font-bold text-emerald-400 font-mono">Active</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Building Projects</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-20 px-6 md:px-12 lg:px-24 border-t border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div>
+            <h2 class="section-title">01. About Me</h2>
+            <h3 class="text-3xl font-bold tracking-tight text-white">Passion for Programming &amp; Problem Solving</h3>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-10 items-start">
+            <div class="md:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base">
+              <p>
+                I am a <strong class="text-white font-semibold">BCA (Bachelor of Computer Application)</strong> student at <strong class="text-blue-400 font-semibold">Everest College</strong> with a deep passion for programming, software design, and algorithm optimization.
+              </p>
+              <p>
+                My educational journey has provided me with a solid foundation in computer science principles, object-oriented programming, and web technologies. I enjoy taking abstract programming concepts and turning them into practical, usable software applications.
+              </p>
+              <p>
+                <strong class="text-white font-semibold">Career Goal:</strong> To grow into a skilled software developer, collaborate with diverse engineering teams, and contribute to impactful, real-world technology projects that make a difference.
+              </p>
+
+              <div class="pt-4 flex flex-wrap gap-3">
+                <span class="skill-tag">💡 Quick Learner</span>
+                <span class="skill-tag">🧩 Problem Solver</span>
+                <span class="skill-tag">🎯 Detail Oriented</span>
+                <span class="skill-tag">🤝 Team Player</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="glass-card p-6 border border-white/10 space-y-4">
+                <h4 class="text-sm font-mono uppercase tracking-wider font-bold text-slate-400 border-b border-white/5 pb-3">Quick Overview</h4>
+                <div class="space-y-3 text-sm">
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-500">Location:</span>
+                    <span class="text-white font-medium">Kathmandu, Nepal</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-500">Institution:</span>
+                    <span class="text-white font-medium">Everest College</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-500">Degree:</span>
+                    <span class="text-blue-400 font-medium">Bachelor of Computer Application</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-500">Focus Areas:</span>
+                    <span class="text-white font-medium">Software Dev, OOP, Web</span>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span class="text-slate-500">Email:</span>
+                    <a href="mailto:bishnuthakurofc001@gmail.com" class="text-blue-400 hover:underline text-xs">bishnuthakurofc001@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="py-20 px-6 md:px-12 lg:px-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div>
+            <h2 class="section-title">02. Education</h2>
+            <h3 class="text-3xl font-bold tracking-tight text-white">Academic Journey &amp; Milestones</h3>
+          </div>
+
+          <div class="space-y-8 max-w-4xl">
+            <!-- Education Card 1 -->
+            <div class="glass-card glass-card-hover p-8 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/5 blur-[50px] pointer-events-none"></div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-xs font-mono font-bold uppercase tracking-widest text-blue-400">Current Program</span>
+                  <h4 class="text-xl font-bold text-white tracking-tight mt-1">Bachelor of Computer Application (BCA)</h4>
+                  <p class="text-slate-400 text-sm font-medium">Everest College • Kathmandu, Nepal</p>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-semibold self-start sm:self-center">
+                  2023 – Present
+                </div>
+              </div>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Focusing on core computer science subjects including Data Structures &amp; Algorithms, Object-Oriented Programming (C++ &amp; Java), Database Management Systems (DBMS), Web Technologies, and Software Engineering methodologies.
+              </p>
+            </div>
+
+            <!-- Education Card 2 -->
+            <div class="glass-card glass-card-hover p-8 relative overflow-hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Completed</span>
+                  <h4 class="text-xl font-bold text-white tracking-tight mt-1">+2 Science / Higher Secondary Education</h4>
+                  <p class="text-slate-400 text-sm font-medium">Computer Science Stream</p>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-mono font-semibold self-start sm:self-center">
+                  Completed
+                </div>
+              </div>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Built foundational expertise in Mathematics, Physics, and introductory Computer Science with practical exposure to procedural programming in C, algorithms, and logical problem-solving.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills Section -->
+      <section id="skills" class="py-20 px-6 md:px-12 lg:px-24 border-t border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div>
+            <h2 class="section-title">03. Technical Skills</h2>
+            <h3 class="text-3xl font-bold tracking-tight text-white">Core Technologies &amp; Capabilities</h3>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Category 1 -->
+            <div class="glass-card p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                </div>
+                <h4 class="text-base font-bold text-white">Languages</h4>
+              </div>
+              <p class="text-xs text-slate-400">Programming foundations and syntax.</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="skill-tag">C</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python (Basics)</span>
+              </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="glass-card p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                </div>
+                <h4 class="text-base font-bold text-white">Web Development</h4>
+              </div>
+              <p class="text-xs text-slate-400">Modern frontend building blocks.</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">Tailwind CSS</span>
+                <span class="skill-tag">JavaScript (ES6+)</span>
+                <span class="skill-tag">React.js</span>
+              </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="glass-card p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                </div>
+                <h4 class="text-base font-bold text-white">Databases &amp; Concepts</h4>
+              </div>
+              <p class="text-xs text-slate-400">Data organization and architectural theory.</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">DBMS</span>
+                <span class="skill-tag">OOP Concepts</span>
+                <span class="skill-tag">Data Structures</span>
+                <span class="skill-tag">Algorithms</span>
+              </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="glass-card p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-yellow-600/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h4 class="text-base font-bold text-white">Tools &amp; Workflow</h4>
+              </div>
+              <p class="text-xs text-slate-400">Development tooling &amp; environments.</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">GitHub</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Linux / Bash</span>
+                <span class="skill-tag">GitHub Pages</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="py-20 px-6 md:px-12 lg:px-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <h2 class="section-title">04. Recent Projects</h2>
+              <h3 class="text-3xl font-bold tracking-tight text-white">Featured Academic &amp; Personal Work</h3>
+            </div>
+            <a href="https://github.com/bishnuthakurofc001-art" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-blue-400 hover:text-blue-300 flex items-center gap-1.5 self-start md:self-auto font-semibold uppercase tracking-wider">
+              <span>View All on GitHub</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project Card 1 -->
+            <div class="glass-card glass-card-hover p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                  </div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">ACADEMIC PROJECT</span>
+                </div>
+
+                <h4 class="text-xl font-bold text-white tracking-tight">Student Management System</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  A console-based management application designed to handle student academic records, registration details, grade calculations, and search queries with structured file persistence and modular programming principles.
+                </p>
+              </div>
+
+              <div class="space-y-4 pt-4 border-t border-white/5">
+                <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">C</span>
+                  <span class="skill-tag">Java</span>
+                  <span class="skill-tag">DSA</span>
+                  <span class="skill-tag">File I/O</span>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+                  <a href="https://github.com/bishnuthakurofc001-art" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    <span>View Repository</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="glass-card glass-card-hover p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  </div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">LIVE PORTFOLIO</span>
+                </div>
+
+                <h4 class="text-xl font-bold text-white tracking-tight">Personal Portfolio Website</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  A high-performance personal portfolio website built with modern frontend architecture, featuring the Elegant Dark theme, responsive glassmorphism UI, smooth transitions, and instant deployment support.
+                </p>
+              </div>
+
+              <div class="space-y-4 pt-4 border-t border-white/5">
+                <div class="flex flex-wrap gap-2">
+                  <span class="skill-tag">HTML5</span>
+                  <span class="skill-tag">Tailwind CSS</span>
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">GitHub Pages</span>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+                  <a href="https://github.com/bishnuthakurofc001-art/profile" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    <span>Code</span>
+                  </a>
+                  <a href="https://bishnuthakurofc001-art.github.io/profile/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors font-bold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    <span>Live Demo</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-20 px-6 md:px-12 lg:px-24 border-t border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto space-y-12">
+          <div>
+            <h2 class="section-title">05. Connect</h2>
+            <h3 class="text-3xl font-bold tracking-tight text-white">Let's Discuss Opportunities</h3>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-8">
+              <p class="text-slate-400 text-base leading-relaxed">
+                Whether you have an internship opportunity, an open-source project collaboration, or simply want to connect and discuss software engineering, feel free to reach out!
+              </p>
+
+              <div class="space-y-6">
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Email Address</p>
+                    <a href="mailto:bishnuthakurofc001@gmail.com" class="text-white hover:text-blue-400 font-medium text-sm transition-colors break-all">
+                      bishnuthakurofc001@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-600/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Current Location</p>
+                    <p class="text-white font-medium text-sm">Kathmandu, Nepal</p>
+                  </div>
+                </div>
+
+                <!-- Socials -->
+                <div class="pt-2">
+                  <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-3">Profiles &amp; Networks</p>
+                  <div class="flex gap-3">
+                    <a href="https://github.com/bishnuthakurofc001-art" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg glass-card hover:border-blue-500/50 text-xs font-mono text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg glass-card hover:border-blue-500/50 text-xs font-mono text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                      <span>LinkedIn</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7">
+              <div class="glass-card p-8 md:p-10 border border-white/10 relative overflow-hidden">
+                <form id="contact-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                  <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                      <label for="name" class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Your Name</label>
+                      <input 
+                        type="text" 
+                        id="name" 
+                        required 
+                        placeholder="John Doe"
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors"
+                      />
+                    </div>
+                    <div class="space-y-2">
+                      <label for="email" class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Your Email</label>
+                      <input 
+                        type="email" 
+                        id="email" 
+                        required 
+                        placeholder="john@example.com"
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <label for="subject" class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Topic / Subject</label>
+                    <input 
+                      type="text" 
+                      id="subject" 
+                      required 
+                      placeholder="Internship / Project Inquiry"
+                      class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <label for="message" class="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Message</label>
+                    <textarea 
+                      id="message" 
+                      rows="4" 
+                      required 
+                      placeholder="Write your message here..."
+                      class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    id="submit-btn"
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2"
+                  >
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </button>
+
+                  <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono text-center">
+                    Thank you! Your message has been prepared. Opening your mail client...
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-12 lg:px-24 border-t border-white/5 bg-[#080808]">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-500 font-bold text-xs">BT</span>
+          <span>© 2026 Bishnu Kumar Thakur • Everest College</span>
+        </div>
+        
+        <div class="flex items-center gap-6">
+          <a href="#hero" class="hover:text-white transition-colors">Back to Top ↑</a>
+          <a href="https://github.com/bishnuthakurofc001-art" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+          <a href="mailto:bishnuthakurofc001@gmail.com" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when a navigation link is clicked
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+    }
+
+    // Interactive contact form handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+
+      const feedback = document.getElementById('form-feedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+      }
+
+      // Open mailto with prefilled details
+      const mailtoLink = `mailto:bishnuthakurofc001@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent(message + '\n\nSender Email: ' + email)}`;
+      window.location.href = mailtoLink;
+    }
+  </script>
+</body>
+</html>

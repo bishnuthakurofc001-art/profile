@@ -2,5 +2,5 @@
   "name": "Bishnu Kumar Thakur Portfolio",
   "description": "Professional portfolio website for Bishnu Kumar Thakur, a BCA student and aspiring software developer.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
